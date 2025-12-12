@@ -1,0 +1,287 @@
+/*base CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Sfondo scuro */
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 1.5rem; /* Padding globale per il body */
+        }
+
+        .container { /* container comodo comodino */
+            max-width: 56rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Barra di Navigazione (NAVBAR) */
+        nav {
+            background-color: #1e293b; /* Colore barra */
+            color: #f8fafc;
+            padding: 1rem 0; /* Padding verticale. Il padding orizzontale lo diamo al wrapper interno. */
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            width: 100%; /* La nav occupa tutta la larghezza del browser */
+        }
+
+        .nav-content-wrapper { /* Wrapper per centrare i contenuti della nav a tutta larghezza */
+            max-width: 56rem; /* Stessa larghezza massima del container principale */
+            margin: 0 auto; /* Centra il wrapper orizzontalmente */
+            text-align: center; /* Centra tutti gli elementi inline e inline-block (come i link e il testo) */
+            padding: 0 1.5rem; /* Padding orizzontale per il contenuto interno della nav */
+            flex-wrap: wrap; /* Permette agli elementi di andare a capo su schermi piccoli */
+            display: block; /* Manteniamo block per text-align: center */
+        }
+        
+        nav .nav-content-wrapper a { /* Stile per tutti i link all'interno del nav-content-wrapper */
+            color: #a5b4fc; /* Colore link */
+            text-decoration: none;
+            margin: 0 0.5rem; /* Spazio tra i link e i separatori '|' */
+            font-weight: 600;
+            white-space: nowrap; /* Evita che i link vadano a capo */
+        }
+        nav .nav-content-wrapper a:hover {
+            color: #818cf8;
+            text-decoration: underline;
+        }
+
+        /* Stile specifico per il messaggio di benvenuto nella navbar (ora applicato a span) */
+        nav .nav-content-wrapper .nav-greeting-inline { /* Stile per il saluto */
+            color: #4ade80; /* Colore verde per il nome utente */
+            font-weight: 700;
+            margin: 0 0.5rem; /* Stesso margine dei link */
+            display: inline-block; /* Per applicare il margin e farlo centrare con text-align */
+            white-space: nowrap; /* Evita che il nome utente vada a capo */
+        }
+
+
+        /* messaggi */
+        .messages {
+            list-style: none;
+            padding: 1rem;
+            margin: 0 0 1.5rem 0;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .messages li {
+            margin-bottom: 0.5rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        .messages .error { background-color: #fee2e2; border: 1px solid #fca5a5; color: #ef4444; }
+        .messages .success { background-color: #dcfce7; border: 1px solid #86efac; color: #22c55e; }
+        .messages .info { background-color: #e0f2fe; border: 1px solid #93c5fd; color: #3b82f6; }
+
+        /* CSS dinalmente in un suo file! */
+        .general-content {
+            padding: 1.5rem;
+            background-color: #1e293b;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .general-content h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.75rem;
+        }
+        .general-content p {
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+
+        /* Stili dei Form.... */
+        form label {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+            color: #94a3b8;
+        }
+        form input[type="text"],
+        form input[type="number"],
+        form input[type="url"],
+        form input[type="password"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            transition: all 0.15s ease-in-out;
+            color: #f8fafc;
+        }
+        form input:focus,
+        form textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #6366f1;
+        }
+        form button {
+            width: 100%;
+            background-color: #4f46e5;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+            transition: background-color 0.15s ease-in-out;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        form button:hover {
+            background-color: #6366f1;
+        }
+        form p {
+            margin-bottom: 0.75rem;
+            color: #94a3b8;
+        }
+        form p label {
+            width: auto;
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+/* --- STILI PER I BOTTONI NELLA HOME PAGE --- */
+.home-actions-section {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; 
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 1rem; 
+    justify-content: center; 
+}
+
+.button-primary,
+.button-secondary {
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    text-align: center;
+    white-space: nowrap; 
+    min-width: 180px; 
+}
+
+.button-primary {
+    background-color: #4f46e5; 
+    color: white;
+    border: 1px solid #4f46e5;
+}
+.button-primary:hover {
+    background-color: #6366f1;
+    border-color: #6366f1;
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: #a5b4fc; 
+    border: 1px solid #475569; 
+}
+.button-secondary:hover {
+    background-color: #1e293b;
+    border-color: #818cf8;
+    color: #f8fafc;
+}
+
+/*  stile Bottone secondario sotto la linea aggiungi gioco (per "Se non trovi il tuo gioco, cercalo qui!") */
+.static-search-link-wrapper {
+    text-align: left; 
+    margin-top: 1rem; 
+    margin-bottom: 1rem; 
+}
+.button-small-secondary { 
+    display: inline-block; 
+    padding: 0.2rem 0.5rem; 
+    background-color: transparent;
+    color: #a5b4fc; 
+    border: 1px solid #475569; 
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.75rem; 
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    margin-left: 0; 
+}
+.button-small-secondary:hover {
+    background-color: #1e293b;
+    border-color: #818cf8;
+    color: #f8fafc;
+    text-decoration: underline;
+}
+
+
+.general-games-link {
+    margin-top: 2rem; 
+    border-top: 1px dashed #334155; 
+    padding-top: 1.5rem;
+}
+
+/*  query per schermi più piccoli */
+@media (max-width: 640px) {
+    .button-group {
+        flex-direction: column; 
+        gap: 0.75rem;
+    }
+    .button-primary, .button-secondary, .button-small-secondary { 
+        width: 100%; 
+        max-width: 300px; 
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .static-search-link-wrapper { 
+        text-align: center;
+    }
+}
+
+/* --- X IL MESSAGGIO DI BENVENUTO NELLA HOME! --- */
+.welcome-message-container {
+    text-align: center; 
+    margin-bottom: 1rem; 
+    padding: 0.5rem 1rem; 
+    background-color: #0f172a; 
+    border: 1px solid #334155; 
+    border-radius: 0.5rem; 
+    display: inline-block; 
+    max-width: fit-content; 
+    margin-left: auto; 
+    margin-right: auto; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+}
+
+.welcome-icon {
+    font-size: 1.2rem; 
+    margin-right: 0.4rem; 
+    vertical-align: middle; 
+}
+
+.welcome-text {
+    font-size: 1rem; 
+    color: #e2e8f0; 
+    font-weight: 500; 
+    vertical-align: middle; 
+}
+
+.welcome-username {
+    font-size: 1.15rem; 
+    color: #a5b4fc; 
+    font-weight: 800; 
+    vertical-align: middle; 
+}

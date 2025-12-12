@@ -1,0 +1,18 @@
+{% extends "games/base.html" %}
+
+{% block title %}Conferma Eliminazione{% endblock %}
+
+{% block content %}
+    <div class="general-content" style="text-align: center;">
+        <h2>Sei sicuro di voler eliminare "{{ game.title }}"?</h2>
+        <p>Questa azione è irreversibile.</p>
+
+        <form method="post" action="{% url 'games:delete_game' game.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="button-primary" style="background-color: #ef4444; border-color: #ef4444; margin-bottom: 1rem;">Sì, Elimina Definitivamente</button>
+        </form>
+        
+        <!-- per tornare indietro -->
+        <a href="{% url 'games:detail' game.pk %}" class="button-secondary">Annulla</a>
+    </div>
+{% endblock %}

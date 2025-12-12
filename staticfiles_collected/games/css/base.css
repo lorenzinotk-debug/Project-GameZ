@@ -1,0 +1,210 @@
+/*base CSS */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Sfondo scuro */
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 1.5rem;
+        }
+
+        .container { /* container comodo comodino */
+            max-width: 56rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Barra */
+        nav {
+            background-color: #1e293b; /*colorre barra*/
+            color: #f8fafc;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        }
+        nav a {
+            color: #a5b4fc; /* Link..... non quello di Zelda eh */
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 600;
+        }
+        nav a:hover {
+            color: #818cf8;
+            text-decoration: underline;
+        }
+
+        /* messaggi */
+        .messages {
+            list-style: none;
+            padding: 1rem;
+            margin: 0 0 1.5rem 0;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .messages li {
+            margin-bottom: 0.5rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+        }
+        .messages .error { background-color: #fee2e2; border: 1px solid #fca5a5; color: #ef4444; }
+        .messages .success { background-color: #dcfce7; border: 1px solid #86efac; color: #22c55e; }
+        .messages .info { background-color: #e0f2fe; border: 1px solid #93c5fd; color: #3b82f6; }
+
+        /* CSS dinalmente in un suo file! */
+        .general-content {
+            padding: 1.5rem;
+            background-color: #1e293b;
+            border-radius: 0.75rem;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .general-content h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.75rem;
+        }
+        .general-content p {
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        .general-content a {
+            color: #a5b4fc;
+            text-decoration: underline;
+        }
+        .general-content a:hover {
+            color: #818cf8;
+        }
+
+        /* Stili dei Form.... */
+        form label {
+            display: block;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+            color: #94a3b8;
+        }
+        form input[type="text"],
+        form input[type="number"],
+        form input[type="url"],
+        form input[type="password"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 0.25rem;
+            padding: 0.5rem;
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+            transition: all 0.15s ease-in-out;
+            color: #f8fafc;
+        }
+        form input:focus,
+        form textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 2px #6366f1;
+        }
+        form button {
+            width: 100%;
+            background-color: #4f46e5;
+            padding: 0.75rem;
+            border-radius: 0.25rem;
+            font-weight: 700;
+            transition: background-color 0.15s ease-in-out;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        form button:hover {
+            background-color: #6366f1;
+        }
+        form p {
+            margin-bottom: 0.75rem;
+            color: #94a3b8;
+        }
+        form p label {
+            width: auto;
+            margin-bottom: 0;
+            display: inline-block;
+        }
+
+/* --- NUOVI STILI PER I BOTTONI NELLA HOME PAGE --- */
+.home-actions-section {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* Spazio tra i gruppi di bottoni */
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Per responsività su schermi piccoli */
+    gap: 1rem; /* Spazio tra i bottoni all'interno del gruppo */
+    justify-content: center; /* Centra i bottoni */
+}
+
+.button-primary,
+.button-secondary {
+    display: inline-flex; /* Permette allineamento verticale e padding */
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    text-align: center;
+    white-space: nowrap; /* Evita che il testo vada a capo */
+}
+
+.button-primary {
+    background-color: #4f46e5; /* Blu primario */
+    color: white;
+    border: 1px solid #4f46e5;
+}
+.button-primary:hover {
+    background-color: #6366f1;
+    border-color: #6366f1;
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: #a5b4fc; /* Testo blu chiaro */
+    border: 1px solid #475569; /* Bordo grigio scuro */
+}
+.button-secondary:hover {
+    background-color: #1e293b;
+    border-color: #818cf8;
+    color: #f8fafc;
+}
+
+/* Stili specifici per il link generale (se vuoi che sia un po' meno in evidenza) */
+.general-games-link {
+    margin-top: 2rem; /* Più spazio sopra questo link */
+    border-top: 1px dashed #334155; /* Una linea di separazione */
+    padding-top: 1.5rem;
+}
+.general-games-link .button-secondary {
+    min-width: 250px; /* Assicura una larghezza minima per il bottone */
+}
+
+/* Media query per schermi più piccoli */
+@media (max-width: 640px) {
+    .button-group {
+        flex-direction: column; /* Impila i bottoni su schermi piccoli */
+        gap: 0.75rem;
+    }
+    .button-primary, .button-secondary {
+        width: 100%; /* I bottoni prendono tutta la larghezza */
+        max-width: 300px; /* Limita la larghezza massima per non farli troppo grandi su tablet */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

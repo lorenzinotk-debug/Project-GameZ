@@ -1,0 +1,312 @@
+/* Stili per la struttura a TAB */
+    .tabs-container {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1.5rem;
+    }
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #334155;
+        margin-bottom: 0;
+    }
+    .tab-label {
+        padding: 0.75rem 1.25rem;
+        cursor: pointer;
+        font-weight: 600;
+        color: #94a3b8;
+        border: 1px solid transparent;
+        border-bottom: none;
+        border-radius: 0.5rem 0.5rem 0 0;
+        margin-right: 0.5rem;
+        transition: all 0.2s ease-in-out;
+        background-color: #1a2434;
+        position: relative;
+        top: 1px;
+    }
+    .tab-label:hover {
+        color: #a5b4fc;
+        background-color: #1e293b;
+    }
+
+    .tab-input {
+        display: none;
+    }
+    .tab-content {
+        display: none;
+        padding: 1.5rem;
+        background-color: #1e293b;
+        border-radius: 0.75rem;
+        border: 1px solid #334155;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+        flex-grow: 1;
+        min-height: 300px;
+    }
+
+    #tab-info:checked ~ .tabs .tab-label[for="tab-info"],
+    #tab-reviews:checked ~ .tabs .tab-label[for="tab-reviews"] {
+        color: #f8fafc;
+        background-color: #1e293b;
+        border-color: #334155;
+        border-bottom-color: #1e293b;
+        z-index: 1;
+    }
+    #tab-info:checked ~ #content-info,
+    #tab-reviews:checked ~ #content-reviews {
+        display: block;
+    }
+
+    /* Stili per il contenuto del tab "Informazioni" */
+    .game-detail-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+    }
+    .game-image-wrapper {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: 300px;
+        height: 450px;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+        margin: 0 auto;
+    }
+    .game-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .game-image-wrapper.image-placeholder {
+        background-color: #334155;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .game-image-wrapper.image-placeholder span {
+        color: #94a3b8;
+        font-size: 1rem;
+        text-align: center;
+    }
+    .game-main-info {
+        flex-grow: 1;
+        min-width: 300px;
+    }
+    .game-main-info p {
+        font-size: 1.125rem;
+        margin-bottom: 0.5rem;
+        color: #94a3b8;
+    }
+    .game-main-info strong {
+        color: #f8fafc;
+    }
+    
+    .overall-rating-summary {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background-color: #0f172a;
+        border-radius: 0.5rem;
+        border: 1px solid #334155;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .overall-rating-summary .average-score {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #4ade80; /* Colore per la media (verde, almeno credo .... io so daltonico) */
+        line-height: 1;
+    }
+    .overall-rating-summary .rating-meta {
+        font-size: 1rem;
+        color: #94a3b8;
+    }
+    .overall-rating-summary .rating-meta strong {
+        color: #f8fafc;
+    }
+
+
+    /* Stili per la sezione di voto utente (1-10) . p.s. prima avevo scelto 1-50 fatemi sapere se secondo voi sarebbe meglio! */
+    .user-voting-section {
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+        background-color: #0f172a;
+        border-radius: 0.5rem;
+        border: 1px solid #334155;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    .user-voting-section h3 {
+        font-size: 1.2rem;
+        color: #a5b4fc;
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+    .voting-buttons-1-10 {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .voting-buttons-1-10 button {
+        background-color: #334155;
+        color: #f8fafc;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 0.25rem;
+        cursor: pointer;
+        font-size: 1.1em;
+        transition: all 0.2s ease;
+        min-width: 45px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .voting-buttons-1-10 button:hover {
+        background-color: #475569;
+        transform: translateY(-2px);
+    }
+    .voting-buttons-1-10 button.selected {
+        background-color: #a5b4fc; /* Colore per il voto selezionato */
+        color: #0f172a;
+        font-weight: 700;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .voting-buttons-1-10 button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #1e293b;
+    }
+    #vote-message {
+        margin-top: 1rem;
+        font-size: 0.9em;
+        color: #4ade80; 
+    }
+
+    /* form di recensione */
+    .review-form-section {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px dashed #334155;
+    }
+    .review-form-section h3 {
+        font-size: 1.5rem;
+        color: #a5b4fc;
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+    .review-form-section form textarea {
+        width: 100%;
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 0.25rem;
+        padding: 0.5rem;
+        outline: none;
+        color: #f8fafc;
+        margin-bottom: 0.5rem;
+    }
+    .review-form-section form button {
+        width: auto;
+        background-color: #4f46e5;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.25rem;
+        font-weight: 700;
+        transition: background-color 0.15s ease-in-out;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        margin-top: 1rem;
+        display: inline-block;
+    }
+    .review-form-section form button:hover {
+        background-color: #6366f1;
+    }
+    #review-message {
+        margin-top: 1rem;
+        font-size: 0.9em;
+        color: #4ade80;
+    }
+
+    /*  recensioni */
+    .reviews-list-section h3 {
+        font-size: 1.5rem;
+        color: #a5b4fc;
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 0.75rem;
+    }
+    .review-list {
+        list-style: none;
+        padding: 0;
+    }
+    .review-item {
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 4px -1px rgba(0,0,0,0.1);
+    }
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px dashed #334155;
+    }
+    .review-header .reviewer-info {
+        font-weight: 600;
+        color: #a5b4fc;
+    }
+    .review-header .review-rating {
+        color: #4ade80; /* Colore verde per il voto 1-10 (è il colore preferito della mia compagna :P )  */
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+    .review-comment {
+        color: #e2e8f0;
+        line-height: 1.6;
+    }
+    .review-date {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        text-align: right;
+        margin-top: 0.5rem;
+    }
+
+    .no-reviews-message {
+        text-align: center;
+        color: #94a3b8;
+        font-style: italic;
+        margin-top: 1rem;
+    }
+
+    .message-info-login {
+        text-align: center;
+        color: #94a3b8;
+        padding: 1rem;
+        background-color: #1a2434;
+        border-radius: 0.5rem;
+        margin-top: 1.5rem;
+    }
+    .message-info-login a {
+        color: #a5b4fc;
+        text-decoration: underline;
+    }
+
+
+    @media (min-width: 768px) {
+        .game-detail-info {
+            flex-wrap: nowrap;
+        }
+        .game-image-wrapper {
+            margin: 0;
+        }
+    }

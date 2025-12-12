@@ -1,0 +1,141 @@
+/* Stili specifici per la pagina di ricerca */
+.search-form-container {
+    margin-bottom: 2rem;
+    background-color: #1e293b;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #334155;
+}
+.search-form-container input[type="text"] {
+    width: calc(100% - 100px); /* Larghezza dinamica dell'input, meno il bottone */
+    display: inline-block;
+    margin-right: 10px; /* Spazio tra input e bottone */
+}
+.search-form-container button {
+    width: 90px; /* Larghezza fissa per il bottone */
+    padding: 0.75rem;
+    display: inline-block;
+    vertical-align: top; /* Allinea il bottone con l'input */
+    margin-top: 0; /* Annulla il margin-top di default per i bottoni dei form */
+}
+
+/* Stili per la griglia dei risultati di ricerca */
+.game-search-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Griglia responsiva */
+    gap: 1.5rem; /* Spazio tra gli elementi della griglia */
+    margin-top: 2rem;
+}
+.game-search-item {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    box-shadow: 0 2px 4px -1px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column; /* Per allineare meglio contenuto e pulsante */
+    justify-content: space-between;
+}
+.game-search-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px -2px rgba(0, 0, 0, 0.15);
+}
+.game-search-item img {
+    max-width: 100%;
+    height: 200px; /* Altezza fissa per le copertine per uniformità */
+    object-fit: cover; /* Ritaglia l'immagine per riempire lo spazio */
+    border-radius: 0.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid #475569;
+}
+.game-search-item .no-image {
+    width: 100%;
+    height: 200px;
+    background-color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 1rem;
+    border: 1px solid #475569;
+}
+.game-search-item h3 {
+    font-size: 1.2rem;
+    color: #a5b4fc;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+.game-search-item p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 0.5rem;
+}
+.game-search-item .genre {
+    font-size: 0.75rem;
+    background-color: #312e81;
+    color: #c7d2fe;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    display: inline-block;
+    margin-top: auto; /* Spinge il genere in basso se il contenuto è variabile */
+}
+.empty-search-message {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1.1em;
+    padding: 2rem;
+    background-color: #1e293b;
+    border-radius: 0.75rem;
+    border: 1px solid #334155;
+}
+
+/* Stili per la paginazione */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 0.5rem;
+    flex-wrap: wrap; /* Per schermi piccoli */
+}
+.pagination a, .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border: 1px solid #334155;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    color: #a5b4fc;
+    background-color: #0f172a;
+    transition: all 0.2s ease;
+    min-width: 40px;
+}
+.pagination a:hover {
+    background-color: #1e293b;
+    border-color: #6366f1;
+    color: #f8fafc;
+}
+.pagination span.current-page {
+    background-color: #4f46e5;
+    color: white;
+    border-color: #4f46e5;
+    font-weight: 700;
+    cursor: default;
+}
+.pagination span.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #1a2434;
+    color: #94a3b8;
+}
+.pagination-info {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 1.5rem;
+    font-size: 0.9em;
+}

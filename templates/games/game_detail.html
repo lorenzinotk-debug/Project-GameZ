@@ -1,0 +1,148 @@
+{% extends "games/base.html" %}  
+<!-- Lorè richiama base e poi ricordati di richiamare il css-->
+{% load static %}
+
+{% block title %}{{ game.title }}{% endblock %}
+<!-- ci ho messo 3 giorni per caricare il css da static!-->
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'games/css/game_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="general-content">
+    <h1>Dettagli: {{ game.title }}</h1>
+
+    
+    <div class="tabs-container">
+        <input type="radio" id="tab-info" name="tab-group-1" class="tab-input" checked>
+        <input type="radio" id="tab-reviews" name="tab-group-1" class="tab-input">
+
+        <div class="tabs">
+            <label for="tab-info" class="tab-label">Informazioni</label>
+            <label for="tab-reviews" class="tab-label">Recensioni ({{ game.review_count }})</label> 
+        </div>
+
+        <!-- Info -->
+        <div id="content-info" class="tab-content">
+            <div class="game-detail-info">
+                {% if game.image_url %}
+                    <div class="game-image-wrapper">
+                        <img src="{{ game.image_url }}" alt="{{ game.title }}" class="game-image">
+                    </div>
+                {% else %}
+                    <div class="game-image-wrapper image-placeholder">
+                        <span>Nessuna Immagine</span>
+                    </div>
+                {% endif %}
+                <div class="game-main-info">
+                    <p><strong>Genere:</strong> {{ game.genre }}</p>
+                    <p><strong>Descrizione:</strong> {{ game.description|default:"Nessuna descrizione disponibile." }}</p>
+                    {% if game.user %}
+                        <p><strong>Aggiunto da:</strong> {{ game.user.username }}</p>
+                    {% endif %}
+                    <p><strong>Data di aggiunta:</strong> {{ game.created_at|date:"d F Y" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!--Contenuto del Tab "Recensioni" -->
+        <div id="content-reviews" class="tab-content">
+            <h2 style="margin-top: 0;">Riepilogo Voti e Recensioni della Community</h2>
+
+           
+            <div class="overall-rating-summary">
+                <span class="average-score">
+                    {% if game.average_rating > 0 %}
+                        {{ game.average_rating|floatformat:1 }}
+                    {% else %}
+                        N.D.
+                    {% endif %}
+                </span>
+                <div class="rating-meta">
+                    <strong>Valutazione Media (1-10)</strong><br>
+                    ({{ game.review_count }} voti/recensioni) 
+                </div>
+            </div>
+
+            
+            <div class="user-voting-section">
+                <h3>Il tuo Voto e Recensione</h3>
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'games:submit_review' game.pk %}" class="review-form-section">
+                        {% csrf_token %}
+
+                        
+                        {% if form.non_field_errors %}
+                            <ul class="errorlist">
+                                {% for error in form.non_field_errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        <label>Il tuo Voto (1-10):</label>
+                        <div class="voting-buttons-1-10">
+                            {% for i in "1234567890"|make_list %} 
+                                {% with score=forloop.counter %}
+                                    <input type="radio" id="id_rating_{{ score }}" name="{{ form.rating.name }}" value="{{ score }}"
+                                        {% if form.rating.value == score %}checked{% endif %}>
+                                    <label for="id_rating_{{ score }}">{{ score }}</label>
+                                {% endwith %}
+                            {% endfor %}
+                        </div>
+                        
+                        {% if form.rating.errors %}
+                            <ul class="errorlist">
+                                {% for error in form.rating.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        
+                        <label for="{{ form.comment.id_for_label }}">La tua Recensione:</label>
+                        {{ form.comment }}
+                        
+                        {% if form.comment.errors %}
+                            <ul class="errorlist">
+                                {% for error in form.comment.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+
+                        <button type="submit">Invia / Modifica Recensione</button>
+                    </form>
+                {% else %}
+                    <p class="message-info-login">Per votare e lasciare una recensione, per favore <a href="{% url 'games:login' %}?next={{ request.path }}">Accedi</a> o <a href="{% url 'games:registrazione' %}?next={{ request.path }}">Registrati</a>.</p>
+                {% endif %}
+            </div>
+
+            <!--  Lista di Tutte le Recensioni degli Utenti -->
+            <div class="reviews-list-section">
+                <h3>Tutte le Recensioni degli Utenti ({{ all_reviews|length }})</h3>
+                <div id="all-reviews-list">
+                    {% if all_reviews %}
+                        {% for review in all_reviews %}
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="reviewer-info">{{ review.user.username }}</span>
+                                    <span class="review-rating">{{ review.rating }}/10</span>
+                                </div>
+                                {% if review.comment %}
+                                    <p class="review-comment">{{ review.comment }}</p>
+                                {% else %}
+                                    <p class="review-comment" style="font-style: italic; color: #94a3b8;">Nessuna recensione presente al momento :( </p>
+                                {% endif %}
+                                <p class="review-date">Recensito il: {{ review.created_at|date:"d M Y H:i" }}</p>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="no-reviews-message">Nessuna recensione (1-10) disponibile per questo gioco. Vuoi essere il primo a votare e recensire?!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

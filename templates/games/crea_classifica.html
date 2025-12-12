@@ -1,0 +1,44 @@
+{% extends "games/base.html" %}
+{% load static %}
+
+{% block title %}Aggiungi Gioco{% endblock %}
+
+{% block extra_css %}
+<!-- Serve x collegare il CSS esterno dedicato a questa pagina  -->
+<link rel="stylesheet" href="{% static 'games/css/crea_classifica.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'games/js/autocomplete.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <div class="general-content">
+        <h2>Cerca un gioco o aggiungilo tu!</h2>
+        <form method="post" action="{% url 'games:crea_classifica' %}"> 
+            {% csrf_token %}
+            
+            <div class="autocomplete-container">
+                <label for="id_title">Titolo del Gioco:</label>
+                <input type="text" id="id_title" name="title" required value="{{ title|default:'' }}">
+                <div id="autocomplete-suggestions" class="autocomplete-suggestions"></div>
+            </div>
+            
+            <!-- Bottone statico "Se non trovi il tuo gioco, cercalo qui!" -->
+            <div class="static-search-link-wrapper">
+                <a href="{% url 'games:cerca' %}" class="button-small-secondary">Se non trovi il tuo gioco, cercalo qui!</a>
+            </div>
+            
+            <label for="id_genre">Genere:</label>
+            <input type="text" id="id_genre" name="genre" required value="{{ genre|default:'' }}">
+            <br><br>
+            <label for="id_description">Descrizione:</label>
+            <textarea id="id_description" name="description" rows="4">{{ description|default:'' }}</textarea>
+            <br><br>
+            <label for="id_image_url">URL Immagine (opzionale):</label>
+            <input type="url" id="id_image_url" name="image_url" value="{{ image_url|default:'' }}">
+            <br><br>
+            <button type="submit" name="add_game">Salva Gioco</button>
+        </form>
+    </div>
+{% endblock %}

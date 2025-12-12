@@ -1,0 +1,13 @@
+
+{% extends "games/base.html" %}
+
+{% block title %}Registrazione{% endblock %}
+
+{% block content %}
+    <h2>Registrazione</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }} <<!-- Renderizza automaticamente i campi del form come paragrafi-->
+        <button type="submit">Registrati</button>
+    </form>
+{% endblock %}

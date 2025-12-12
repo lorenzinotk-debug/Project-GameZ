@@ -1,0 +1,84 @@
+{% extends "games/base.html" %}
+{% load static %} 
+
+{% block title %}Cerca Giochi{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'games/css/cerca.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="general-content">
+        <h2>Cerca i giochi nel nostro database (il meglio del melgio per voi) !</h2>
+        
+        <div class="search-form-container">
+            <form method="get" action="{% url 'games:cerca' %}">
+                <input type="text" name="q" placeholder="Cerca un gioco..." value="{{ query|default:'' }}" autofocus>
+                <button type="submit">Cerca</button>
+            </form>
+        </div>
+
+        {% if query %} 
+            <h3>Risultati della ricerca per "{{ query }}"</h3>
+            
+            {% if total_results > 0 %}
+                <p class="pagination-info">Mostrando {{ games|length }} di {{ total_results }} risultati (Pagina {{ page_number }} di {{ total_pages }})</p>
+                <div class="game-search-results">
+                    {% for game in games %}
+                        <div class="game-search-item">
+                            <div> {# Contenitore per immagine, titolo e genere #}
+                                {% if game.cover_url %}
+                                    <img src="{{ game.cover_url }}" alt="{{ game.name }}">
+                                {% else %}
+                                    <div class="no-image">Nessuna cover</div>
+                                {% endif %}
+                                <h3>{{ game.name }}</h3>
+                                <p>Genere: <span class="genre">{{ game.genre }}</span></p>
+                            </div>
+                            
+                           
+                            <a href="{% url 'games:crea_classifica' %}?title={{ game.name|urlencode }}&genre={{ game.genre|urlencode }}&image_url={{ game.cover_url|urlencode }}" 
+                               class="button-primary" style="margin-top: 1rem;">Aggiungi questo gioco</a>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Controlli pagina -->
+                {% if total_pages > 1 %}
+                    <div class="pagination">
+                        {# Link "Pagina Precedente" #}
+                        {% if page_number > 1 %}
+                            <a href="{% url 'games:cerca' %}?q={{ query|urlencode }}&page={{ page_number|add:'-1' }}">Precedente</a>
+                        {% else %}
+                            <span class="disabled">Precedente</span>
+                        {% endif %}
+
+                        {# Numeri di pagina generati dalla vista #}
+                        {% for p_item in page_numbers_to_display %}
+                            {% if p_item == '...' %}
+                                <span class="disabled">...</span>
+                            {% elif p_item == page_number %}
+                                <span class="current-page">{{ p_item }}</span>
+                            {% else %}
+                                <a href="{% url 'games:cerca' %}?q={{ query|urlencode }}&page={{ p_item }}">{{ p_item }}</a>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        
+                        {% if page_number < total_pages %}
+                            <a href="{% url 'games:cerca' %}?q={{ query|urlencode }}&page={{ page_number|add:'1' }}">Successiva</a>
+                        {% else %}
+                            <span class="disabled">Successiva</span>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            <!-- se non trova giochi -->
+            {% else %} 
+                <p class="empty-search-message">Nessun gioco trovato con il termine "{{ query }}". Prova con un'altra ricerca!</p>
+            {% endif %}
+            <!-- se invece non si inserisce nessun termine -->
+        {% else %} 
+            <p class="empty-search-message">Inserisci un termine di ricerca per trovare giochi.</p>
+        {% endif %}
+    </div>
+{% endblock %}

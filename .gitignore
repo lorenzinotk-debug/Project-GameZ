@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Distributions
+dist/
+build/
+*.egg
+
+# Editor-specific files
+
+# VSCode settings - se invece si vogliono condividere le impostazioni dell'editor non serve!
+.vscode/
+
+# IntelliJ IDEA specific files
+.idea/          
+
+# Vim swap files
+*.swp          
+
+# OS-specific files
+
+# macOS
+.DS_Store       
+
+# Windows
+Thumbs.db       
+ehthumbs.db
+.cache/
+
+# Virtual environments
+# Cartella di ambiente virtuale Python (se usi pip venv)
+venv/  
+# Un altro nome comune per ambiente virtuale         
+env/            
+*.bak
+*.log
+
+# Database
+
+# Il database SQLite - NON va su Git!
+db.sqlite3 
+
+# Se hai una cartella media per i file caricati dagli utenti (non ancora presente ma utile)
+media/          
+
+# Environment variables ( NON va su Git!)
+
+# Questo file conterrà le tue chiavi segrete
+.env            

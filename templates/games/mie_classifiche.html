@@ -1,0 +1,84 @@
+{% extends "games/base.html" %} 
+{% load static %}               
+{% block title %}I Miei Giochi{% endblock %}
+
+<!-- grazie google per l' aiuto col css :) -->
+{% block extra_css %} 
+<link rel="stylesheet" href="{% static 'games/css/mie_classifiche.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="general-content">
+        <h2>Le Tue Pagine Personalizzate</h2>
+
+        
+        <h3 class="section-title">Giochi che hai Aggiunto</h3>
+        {% if user_created_games %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Titolo</th>
+                        <th>Genere</th>
+                        <th class="rating-cell">Voto Medio (1-10)</th>
+                        <th class="date-cell">Data Creazione</th>
+                        <th class="image-cell">Immagine</th>
+                        <th class="actions-cell">Azioni</th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for game in user_created_games %}
+                        <tr>
+                            <td><a href="{% url 'games:detail' game.pk %}" style="color: #a5b4fc; text-decoration: underline;">{{ game.title }}</a></td>
+                            <td>{{ game.genre }}</td>
+                            <td class="rating-cell">
+                                {% if game.avg_rating is not None %}
+                                    {{ game.avg_rating|floatformat:1 }}
+                                {% else %}
+                                    N.D.
+                                {% endif %}
+                            </td>
+                            <td class="date-cell">{{ game.created_at|date:"d M Y H:i" }}</td>
+                            <td class="image-cell">
+                                {% if game.image_url %}
+                                    <img src="{{ game.image_url }}" alt="{{ game.title }}" class="table-image">
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td class="actions-cell"> 
+                                <a href="{% url 'games:edit_game' game.pk %}" class="action-button edit-button">Modifica</a>
+                                <a href="{% url 'games:delete_game' game.pk %}" class="action-button delete-button">Elimina</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="empty-message">Non hai ancora aggiunto nessun gioco. <a href="{% url 'games:crea_classifica' %}">Aggiungi il tuo primo gioco!</a></p>
+        {% endif %}
+
+        
+        <h3 class="section-title">I Tuoi Voti e Recensioni (1-10)</h3>
+        {% if user_reviews %}
+            <ul class="user-reviews-list">
+                {% for review in user_reviews %}
+                    <li class="user-review-item">
+                        <div class="user-review-details">
+                            <h4><a href="{% url 'games:detail' review.game.pk %}">{{ review.game.title }}</a></h4>
+                            <span class="user-review-rating">Il tuo voto: {{ review.rating }}/10</span>
+                        </div>
+                        {% if review.comment %}
+                            <p class="user-review-comment">{{ review.comment }}</p>
+                        {% else %}
+                            <p class="user-review-comment" style="font-style: italic; color: #94a3b8;">Nessuna recensione testuale lasciata.</p>
+                        {% endif %}
+                        <p class="user-review-date">Recensito il: {{ review.created_at|date:"d M Y H:i" }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-message">Non hai ancora votato o recensito nessun gioco.</p>
+            <p class="empty-message"><a href="{% url 'games:index' %}">Inizia a votare i giochi!</a></p>
+        {% endif %}
+    </div>
+{% endblock %}

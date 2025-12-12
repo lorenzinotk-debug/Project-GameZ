@@ -1,0 +1,58 @@
+{% extends "games/base.html" %}
+{% load static %}
+
+{% block title %}Modifica Gioco: {{ game.title }}{% endblock %}
+
+{% block extra_css %}
+<!-- Serve x collegare il CSS esterno dedicato a questa pagina  -->
+<link rel="stylesheet" href="{% static 'games/css/edit_game.css' %}">
+<!-- sono gli stessi stili del form -->
+
+{% endblock %}
+
+{% block extra_js %}
+<!-- x l autocomplete -->
+<script src="{% static 'games/js/autocomplete.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <div class="general-content">
+        <h2>Modifica Gioco: {{ game.title }}</h2>
+        <form method="post" action="{% url 'games:edit_game' game.pk %}"> 
+            {% csrf_token %}
+            
+            <!-- Renderizza tutti i campi del form  -->
+            
+            <!-- Campo Titolo  -->
+            <div class="autocomplete-container">
+                <label for="{{ form.title.id_for_label }}">Titolo del Gioco:</label>
+                {{ form.title }}
+                <div id="autocomplete-suggestions" class="autocomplete-suggestions"></div>
+            </div>
+            {% if form.title.errors %}<ul class="errorlist">{% for error in form.title.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+            <br>
+            
+            <label for="{{ form.genre.id_for_label }}">Genere:</label>
+            {{ form.genre }}
+            {% if form.genre.errors %}<ul class="errorlist">{% for error in form.genre.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+            <br><br>
+            
+            <label for="{{ form.description.id_for_label }}">Descrizione:</label>
+            {{ form.description }}
+            {% if form.description.errors %}<ul class="errorlist">{% for error in form.description.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+            <br><br>
+            
+            <label for="{{ form.image_url.id_for_label }}">URL Immagine (opzionale):</label>
+            {{ form.image_url }}
+            {% if form.image_url.errors %}<ul class="errorlist">{% for error in form.image_url.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+            <br><br>
+            
+            <button type="submit">Salva Modifiche</button>
+        </form>
+        
+        <!-- torni indietro alla pagina di prima -->
+        <div style="text-align: center; margin-top: 1.5rem;">
+            <a href="{% url 'games:detail' game.pk %}" class="button-secondary">Annulla e Torna al Dettaglio</a>
+        </div>
+    </div>
+{% endblock %}

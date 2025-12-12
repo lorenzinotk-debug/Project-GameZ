@@ -1,0 +1,177 @@
+ table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+        background-color: #1e293b; /* Sfondo scuro per la tabella */
+        color: #f8fafc; /* Testo chiaro */
+        border: 1px solid #334155;
+        border-radius: 0.5rem;
+        overflow: hidden; /* Per i bordi arrotondati */
+        margin-bottom: 2rem;
+    }
+    th, td {
+        border: 1px solid #334155; /* Bordi più scuri */
+        padding: 12px 15px; /* Padding aumentato */
+        text-align: left;
+        vertical-align: middle; /* Allineamento verticale al centro */
+    }
+    th {
+        background-color: #0f172a; /* Sfondo scuro per l'header */
+        font-weight: 700;
+        color: #a5b4fc; /* Colore header più chiaro */
+        text-transform: uppercase;
+        font-size: 0.85rem;
+    }
+    tr:nth-child(even) { /* Righe alternate con colore diverso */
+        background-color: #1a2434;
+    }
+    tr:hover { /* Effetto hover sulle righe ( i Love it ! ) */
+        background-color: #2a344a;
+    }
+
+    /* Stili per la colonna dei voti/media (centrata e in grassetto) */
+    .rating-cell {
+        text-align: center;
+        font-weight: 600;
+        color: #4ade80; /* Colore verde per i voti */
+    }
+
+    /* Stili per la colonna della data (centrata!) */
+    .date-cell {
+        text-align: center;
+        font-size: 0.85rem;
+        color: #94a3b8;
+    }
+
+    /* Stili per le immagini  */
+    .table-image {
+        width: 50px; /* Larghezza  */
+        height: 50px; /* Altezza  */
+        object-fit: cover; /* Ritaglia l'immagine per riempire lo spazio mantenendo le proporzioni */
+        border-radius: 4px; /* Bordi leggermente arrotondati */
+        display: block;
+        margin: 0 auto;
+        border: 1px solid #475569;
+    }
+    /* Centra anche la cella  dell'immagine */
+    .image-cell {
+        text-align: center;
+    }
+
+    .empty-message {
+        text-align: center;
+        color: #f8fafc;
+        margin-top: 2rem;
+        font-size: 1.125rem;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #a5b4fc;
+        margin-top: 2.5rem;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 0.75rem;
+    }
+
+    /* Stili per la lista di recensioni dell'utente (non una tabella!!!) */
+    .user-reviews-list {
+        list-style: none;
+        padding: 0;
+    }
+    .user-review-item {
+        background-color: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 2px 4px -1px rgba(0,0,0,0.1);
+    }
+    .user-review-item h4 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+    .user-review-item h4 a {
+        color: #a5b4fc;
+        text-decoration: none;
+    }
+    .user-review-item h4 a:hover {
+        text-decoration: underline;
+    }
+    .user-review-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px dashed #334155;
+    }
+    .user-review-rating {
+        color: #4ade80;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+    .user-review-comment {
+        color: #e2e8f0;
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+    }
+    .user-review-date {
+        font-size: 0.8rem;
+        color: #94a3b8;
+        text-align: right;
+    }
+
+    /* --- Bottoncini modifica ed elimina  --- */
+    .actions-cell {
+        text-align: center; /* Centra i bottoni */
+        white-space: nowrap; /* Evita che i bottoni vadano a capo */
+    }
+
+    .action-button {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 0.3rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        margin: 0 0.25rem; /* margine tra i bottoni */
+        transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+    }
+
+    .edit-button {
+        background-color: #4ade80; /* il colore per la modifica  */
+        color: white;
+        border: 1px solid #4ade80;
+    }
+    .edit-button:hover {
+        background-color: #22c55e; /* colore dell'hover */
+        border-color: #22c55e;
+    }
+
+    .delete-button {
+        background-color: #22c55e; /* colore per elimina */
+        color: white;
+        border: 1px solid #22c55e;
+    }
+    .delete-button:hover {
+        background-color: #16a34a; /*colore dell'hover */
+        border-color: #16a34a;
+    }
+
+    /* se lo schermo  è più piccolo */
+    @media (max-width: 768px) {
+        .actions-cell {
+            display: flex; /* diventa flex  */
+            flex-direction: column; /* i bottoni diventeranno verticali..... (unica soluzione purtroppo) */
+            gap: 0.5rem; /* Spazio tra i bottoni impilati */
+            align-items: center; /* Centra i bottoni */
+        }
+        .action-button {
+            width: 100%; /* larghezza bottoni  */
+            max-width: 120px; /* grandezza massima */
+            margin: 0; /* margini */
+        }
+    }

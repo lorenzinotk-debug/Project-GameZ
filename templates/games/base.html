@@ -1,0 +1,64 @@
+
+{% load static %} 
+
+<!-- E poi, subito carico la magia per i miei file statici, altrimenti non vedo niente!-->
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Project GameZ{% endblock %}</title>
+    <!-- Adoro questo Google Font! Soprattutto perché si chiama INTER!....! amala ! -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!--  Finalmente! Il mio CSS esterno dopo mille tentativi ci son riuscito! -->
+    <link rel="stylesheet" href="{% static 'games/css/base.css' %}">
+    
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    
+    <nav> 
+        <div class="nav-content-wrapper"> 
+            <a href="{% url 'games:home' %}">Home</a> | 
+            {% if user.is_authenticated %} 
+                
+                <span class="nav-greeting-inline">Benvenuto, {{ user.username }}!</span> | 
+                <a href="{% url 'games:index' %}">Tutti i Giochi</a> |
+                <a href="{% url 'games:crea_classifica' %}">Aggiungi Gioco</a> | 
+                <a href="{% url 'games:cerca' %}">Cerca Giochi</a> | 
+                <a href="{% url 'games:mie_classifiche' %}">I Miei Giochi</a> | 
+                <a href="{% url 'games:logout' %}">Logout</a> 
+            {% else %} 
+                
+                <a href="{% url 'games:registrazione' %}">Registrati</a> | 
+                <a href="{% url 'games:login' %}">Login</a> | 
+                <a href="{% url 'games:index' %}">Tutti i Giochi</a> |
+                <a href="{% url 'games:cerca' %}">Cerca Giochi</a>
+            {% endif %}
+        </div> 
+    </nav>
+
+    <div class="container"> 
+        {% if messages %} 
+            <ul class="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="main-content"> 
+            {% block content %}
+            {% endblock %}
+        </div>
+    </div>
+
+   
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

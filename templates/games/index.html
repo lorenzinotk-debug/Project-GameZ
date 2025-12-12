@@ -1,0 +1,111 @@
+{% extends "games/base.html" %} 
+{% load static %}              
+
+{% block title %}Classifica Videogame{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'games/css/index.css' %}">
+{% endblock %}
+
+{% block content %}
+    <header class="header">
+        <h1>Classifica Videogames della Community!</h1>
+        <p>Siori e Siori Votate e recensite il vostro gioco!</p>
+    </header>
+
+    <div class="game-list-container">
+        <div class="game-list">
+            {% for game in games %}
+            <div class="game-item">
+                <div class="game-info" style="display: flex; align-items: center; flex-grow: 1;">
+                    {% if game.image_url %}
+                        <img src="{{ game.image_url }}" alt="{{ game.title }}" class="game-image">
+                    {% else %}
+                        <div class="image-placeholder">
+                            <span>No Img</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="game-details">
+                        <h3><a href="{% url 'games:detail' game.pk %}">{{ game.title }}</a></h3>
+                        <span class="game-genre">{{ game.genre }}</span>
+                        <p class="game-description">{{ game.description|default:"Nessuna descrizione disponibile." }}</p>
+                    </div>
+                </div>
+
+                <!-- And the winner is.....Kevin Spacy.... no sono i badge per i primi 3 classificati!  -->
+                <div class="ranking-badges">
+                    {% if game.is_top_one %}
+                        <span class="badge top-one">🥇 1° Posto</span>
+                    {% elif game.is_top_two %}
+                        <span class="badge top-two">🥈 2° Posto</span>
+                    {% elif game.is_top_three %}
+                        <span class="badge top-three">🥉 3° Posto</span>
+                    {% endif %}
+                </div>
+                
+                <div class="vote-section">
+                    <span class="average-rating">
+                        {% if game.avg_rating is not None %}
+                            {{ game.avg_rating|floatformat:1 }}
+                        {% else %}
+                            N.D.
+                        {% endif %}
+                    </span>
+                    <span style="font-size: 0.8em; color: #94a3b8;">
+                        {% if game.total_review_count == 1 %} (1 voto)
+                        {% elif game.total_review_count > 1 %} ({{ game.total_review_count }} voti)
+                        {% else %} (nessun voto)
+                        {% endif %}
+                    </span>
+
+                    {% if user.is_authenticated %}
+                        <div class="user-vote-controls">
+                            
+                            <form action="{% url 'games:submit_vote_from_index' game.pk %}" method="post" class="user-vote-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="rating" value="{{ game.user_vote_score|default:1|add:"-1" }}"> 
+                                <button type="submit" {% if not game.user_has_voted or game.user_vote_score <= 1 %}disabled{% endif %}>-</button>
+                            </form>
+
+                            <span class="user-vote-score">
+                                {% if game.user_vote_score %}
+                                    {{ game.user_vote_score }}
+                                {% else %}
+                                    N.D.
+                                {% endif %}
+                            </span>
+
+                            
+                            <form action="{% url 'games:submit_vote_from_index' game.pk %}" method="post" class="user-vote-form">
+                                {% csrf_token %}
+                                <input type="hidden" name="rating" value="{{ game.user_vote_score|default:0|add:"1" }}"> 
+                                <button type="submit" {% if not game.user_has_voted or game.user_vote_score >= 10 %}disabled{% endif %}>+</button>
+                            </form>
+                        </div>
+                        
+                        <span class="no-vote-message" {% if game.user_has_voted %}style="display: none;"{% endif %}>
+                            <a href="{% url 'games:detail' game.pk %}" style="color: #a5b4fc; text-decoration: underline; font-size: 0.9em;">Vota qui</a>
+                        </span>
+                    {% else %}
+                        <p class="no-vote-message">
+                            <a href="{% url 'games:login' %}?next={{ request.path }}" style="color: #a5b4fc; text-decoration: underline;">Accedi</a> per votare!
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+                <p class="empty-message">Nessun gioco presente. <a href="{% url 'games:crea_classifica' %}">Aggiungine uno!</a></p>
+            {% endfor %}
+        </div>
+        
+        {% if user.is_authenticated %}
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="{% url 'games:crea_classifica' %}" class="button-primary">Aggiungi Nuovo Gioco</a>
+            </div>
+        {% else %}
+            <p class="empty-message">Accedi o Registrati!</p>
+        {% endif %}
+    </div>
+
+{% endblock %} <!-- Questo TAG indica la fine del Blocco-->

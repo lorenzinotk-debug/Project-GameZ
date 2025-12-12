@@ -1,0 +1,34 @@
+{% extends "games/base.html" %}
+
+{% block title %}Home Page{% endblock %}
+
+{% block content %}
+    <div class="general-content"> <!-- questa è la classe 'contenuto generale, o meglio general content'-->
+        <h2>Hola Chico/a, scegli tu qual'è il gioco migliore e confrontati con la community!</h2>
+        <p>Qui potrai creare, votare e gestire i tuoi giochi preferiti.</p>
+
+        <div class="home-actions-section"> <!-- container delle azioni principali -->
+            {% if user.is_authenticated %}
+                <!-- Messaggio di Benvenuto con la stellina :)  -->
+                <div class="welcome-message-container">
+                    <span class="welcome-icon">⭐</span> <span class="welcome-text">Benvenuto,</span> <span class="welcome-username">{{ user.username }}!</span>
+                </div>
+                <div class="button-group">
+                    <a href="{% url 'games:crea_classifica' %}" class="button-primary">Aggiungi un nuovo Gioco</a>
+                    <a href="{% url 'games:mie_classifiche' %}" class="button-primary">I Miei Giochi</a>
+                </div>
+            {% else %}
+                <p>Accedi o Registrati per inserire giochi o votarli nella speciale community(by Lorè)!</p>
+                <div class="button-group">
+                    <a href="{% url 'games:login' %}" class="button-primary">Accedi</a>
+                    <a href="{% url 'games:registrazione' %}" class="button-secondary">Registrati</a>
+                </div>
+            {% endif %}
+            
+            
+            <div class="button-group general-games-link">
+                 <a href="{% url 'games:index' %}" class="button-secondary">Guarda la lista completa di tutti i giochi</a>
+            </div>
+        </div>
+    </div>
+{% endblock %}
